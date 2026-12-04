@@ -1,39 +1,5 @@
 # CineTix – Website Pemesanan Tiket Bioskop
 
-Tugas Basis Data · Naryama Affan Kuntadi (25/564501/PA/23776)
-
-Website pemesanan tiket bioskop: PHP (tanpa framework) + PostgreSQL (Neon), dipublikasikan lewat Vercel.
-Memakai 6 tabel sesuai ERD: `customers`, `movies`, `studios`, `showtimes`, `bookings`, `tickets`.
-
-## Cara mempublikasikan (Neon + Vercel)
-
-### 1. Database di Neon
-1. Daftar di https://neon.com lalu buat proyek baru (**Create project**). Pilih region
-   **AWS Asia Pacific (Singapore)**, paling dekat ke Indonesia dan sama dengan region Vercel di `vercel.json`.
-2. Buka **SQL Editor**, tempel isi `database/schema.sql`, lalu klik **Run**.
-3. Tempel isi `database/seed.sql` (data contoh), lalu klik **Run**.
-4. Klik **Connect**, aktifkan **Connection pooling**, lalu salin connection string-nya
-   (`postgresql://...-pooler....neon.tech/neondb?sslmode=require`).
-
-### 2. Unggah ke GitHub
-Buat repository baru (boleh private) dan unggah isi folder ini. `config.local.php` sudah tercantum di
-`.gitignore`, jadi kata sandi lokal tidak ikut terunggah.
-
-### 3. Publikasikan di Vercel
-1. Di https://vercel.com pilih **Add New… → Project**, lalu impor repository tadi.
-2. Pilih **Framework Preset: Other**. Build command dan output directory biarkan kosong.
-3. Buka **Environment Variables**, lalu tambahkan:
-
-   | Nama | Isi |
-   |---|---|
-   | `DATABASE_URL` | connection string dari Neon (langkah 1.4) |
-   | `APP_SECRET` | teks acak panjang, minimal 32 karakter |
-   | `ADMIN_PASSWORD` | kata sandi admin pilihanmu (jangan `admin123`) |
-
-4. Klik **Deploy**. Situs bisa dibuka di `https://nama-proyek.vercel.app`, panel admin di `/admin/`.
-
-Jika environment variable diubah setelah dipublikasikan, buka tab **Deployments → ⋯ → Redeploy**.
-
 ## Menjalankan di laptop
 
 Butuh PHP 8.1 ke atas dengan ekstensi `pdo_pgsql` (di XAMPP: buka `php.ini`, hapus tanda `;` di depan
